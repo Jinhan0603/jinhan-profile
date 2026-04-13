@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
+*.swo
+
+# Local preview
+assets/local-preview.png
+
+# Non-professional images (excluded from deployment)
+assets/training-scene.jpg
+assets/cultural exchange camp1.jpg
+assets/cultural exchange camp2.jpg
