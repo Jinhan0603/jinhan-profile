@@ -34,10 +34,45 @@ const profileData = {
         url: "https://doroedu.net/",
         note: "교육 프로그램 및 기업 정보",
       },
+    ],
+    mediaTitle: "미디어 및 보도",
+    mediaNote: "YouTube · 언론 보도 · 매거진",
+    mediaLinks: [
       {
-        label: "창업자 프로필 페이지",
-        url: "https://jinhan.doroedu.co.kr/",
-        note: "현재 페이지의 공개 버전",
+        label: "도로랜드 로봇캠프 현장",
+        url: "https://www.youtube.com/watch?v=IoAM5n_qTm4&t=35s",
+        note: "YouTube · 아이들의 몰입과 성장이 동시에 일어난 로봇캠프",
+        type: "youtube",
+      },
+      {
+        label: "88로봇데이 스케치 (ERICA)",
+        url: "https://youtu.be/lUiXswN1qLw?si=rkJ3dBHaOyk9mK45&t=79",
+        note: "YouTube · 한양대 ERICA 지능형로봇사업단 공식 행사",
+        type: "youtube",
+      },
+      {
+        label: "\"청소년이 디지털 세상에서 행복하게!\"",
+        url: "https://www.newsq.kr/news/articleView.html?idxno=117694",
+        note: "뉴스Q · 김진한 대표 인터뷰",
+        type: "article",
+      },
+      {
+        label: "한양대 ERICA 창업교육센터에 발전기금 기탁",
+        url: "https://www.newshyu.com/news/articleView.html?idxno=1014323",
+        note: "뉴스H · 김진한 대표 발전기금 기탁",
+        type: "article",
+      },
+      {
+        label: "디지털 윤리교육으로 꿈꾸는 올바른 기술 사회",
+        url: "https://www.newshyu.com/news/articleView.html?idxno=1014269",
+        note: "뉴스H · 김진한 동문 인터뷰",
+        type: "article",
+      },
+      {
+        label: "HYPER 매거진 — 디지털 윤리교육",
+        url: "http://www.hyper-magazine.com/vol269/post13.html",
+        note: "한양대 하이퍼 웹진 VOL.269",
+        type: "article",
       },
     ],
     statsTitle: "기업 실적 요약",
@@ -152,10 +187,45 @@ const profileData = {
         url: "https://doroedu.net/",
         note: "Programs, products, and company information",
       },
+    ],
+    mediaTitle: "Media & Press",
+    mediaNote: "YouTube · News · Magazine",
+    mediaLinks: [
       {
-        label: "Founder Profile Page",
-        url: "https://jinhan.doroedu.co.kr/",
-        note: "Public version of this profile page",
+        label: "DOROLAND Robot Camp",
+        url: "https://www.youtube.com/watch?v=IoAM5n_qTm4&t=35s",
+        note: "YouTube · Immersive robot camp for youth",
+        type: "youtube",
+      },
+      {
+        label: "88 Robot Day Sketch (ERICA)",
+        url: "https://youtu.be/lUiXswN1qLw?si=rkJ3dBHaOyk9mK45&t=79",
+        note: "YouTube · Hanyang ERICA Robotics event",
+        type: "youtube",
+      },
+      {
+        label: "\"Making Youth Happy in the Digital World\"",
+        url: "https://www.newsq.kr/news/articleView.html?idxno=117694",
+        note: "NewsQ · CEO Interview",
+        type: "article",
+      },
+      {
+        label: "Development Fund Donated to Hanyang ERICA",
+        url: "https://www.newshyu.com/news/articleView.html?idxno=1014323",
+        note: "NewsH · CEO Kim Jinhan",
+        type: "article",
+      },
+      {
+        label: "Digital Ethics Education for a Better Tech Society",
+        url: "https://www.newshyu.com/news/articleView.html?idxno=1014269",
+        note: "NewsH · Alumni Interview",
+        type: "article",
+      },
+      {
+        label: "HYPER Magazine — Digital Ethics Education",
+        url: "http://www.hyper-magazine.com/vol269/post13.html",
+        note: "Hanyang HYPER Webzine VOL.269",
+        type: "article",
       },
     ],
     statsTitle: "Company Performance Snapshot",
@@ -241,6 +311,7 @@ const copyFields = [
   "contactEmailLabel", "contactPhoneLabel", "contactWebLabel",
   "email", "phone", "website", "profile", "portraitCaption",
   "ipTitle", "ipSummary", "linksTitle",
+  "mediaTitle", "mediaNote",
   "statsTitle", "statsNote",
   "impactTitle", "partnershipTitle", "educationTitle",
   "managementTitle", "cesTitle",
@@ -289,6 +360,33 @@ function renderLinks(lang) {
     note.textContent = link.note;
 
     anchor.append(label, note);
+    container.appendChild(anchor);
+  });
+}
+
+function renderMediaLinks(lang) {
+  const container = document.getElementById("mediaLinks");
+  if (!container) return;
+  container.innerHTML = "";
+  profileData[lang].mediaLinks.forEach((link) => {
+    const anchor = document.createElement("a");
+    anchor.className = `media-link media-link--${link.type}`;
+    anchor.href = link.url;
+    anchor.target = "_blank";
+    anchor.rel = "noreferrer noopener";
+
+    const badge = document.createElement("span");
+    badge.className = "media-badge";
+    badge.textContent = link.type === "youtube" ? "▶ YouTube" : "📰 기사";
+
+    const label = document.createElement("strong");
+    label.textContent = link.label;
+
+    const note = document.createElement("span");
+    note.className = "media-note";
+    note.textContent = link.note;
+
+    anchor.append(badge, label, note);
     container.appendChild(anchor);
   });
 }
@@ -399,6 +497,7 @@ function renderPage(lang) {
   setTextContent(lang);
   renderTags(lang);
   renderLinks(lang);
+  renderMediaLinks(lang);
   renderStats(lang);
   renderIP(lang);
   renderCESMetrics(lang);
