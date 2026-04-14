@@ -104,6 +104,24 @@ const profileData = {
       "참여자 57,922명+, 클래스 2,224회+, 협력기관 50곳+, 만족도 4.7/5.0, 재참여율 72%.",
       "특허 등록 2건, 특허 출원 3건, 실용신안 1건의 지식재산 포트폴리오를 보유하고 있다.",
     ],
+    acadTitle: "학력사항",
+    acadItems: [
+      { period: "2014. 3 – 2017. 2", school: "부산과학고등학교", major: "이과", status: "졸업" },
+      { period: "2017. 3 – 2024. 2", school: "한양대학교 ERICA", major: "로봇공학과", status: "졸업" },
+    ],
+    careerTitle: "경력사항",
+    careerItems: [
+      { period: "2017. 10 – 2017. 12", org: "한국생산기술연구원", role: "연구보조", desc: "수소 배터리 실험보조, 학생연구원" },
+      { period: "2021. 8 – 2021. 12", org: "안산시청소년재단", role: "주강사", desc: "안산 명혜학교, 안산 및 경기도 6개 지역 초·중·고 메이커 진로 체험 주강사" },
+      { period: "2021. 8 – 현재", org: "주식회사 도로", role: "대표(CEO)", desc: "경영지원, 강의 관리 개발 및 기획" },
+    ],
+    extTitle: "대외경력 및 수상",
+    extItems: [
+      { period: "2023", items: ["한국과학창의재단 2023-2024 디지털새싹 PM (사업비 16억)", "교육기부 진로체험 인증기관 선정 (한양대 X DORO)", "한양대 X 안산시 2023 자율주행 모바일 로봇대회 개최", "2023-2024 국립중앙과학관 AI 캠프 운영"] },
+      { period: "2022", items: ["한국 공학교육학회 '골드컬러 공학도상' 수상", "안산시 청년의 날 청년유공 표창", "청년창업사관학교 12기(본교) 졸업"] },
+      { period: "2021", items: ["안산 및 경기도 청소년 메이킹·진로 교육 주/보조 강사 활동", "경기도 양지중학교 외 11개교 AI Robot 강의", "한양대 ERICA 비교과 프로그램 '아두이노 무드등 만들기' 기획·개발·강의", "학생창업 300 최종 선발", "해동창업경진대회 우수상", "OSIC창업경진대회 대상"] },
+      { period: "2020 – 2021", items: ["해상구조로봇 '해협' 개발", "한양대 공학대학 캡스톤 디자인 대회 대상 수상", "성균관대 캡스톤 설계 선도대학 대회 은상 수상", "전국 캡스톤 디자인 경진대회 특별상 수상"] },
+    ],
     managementTitle: "기관 검토 참고사항",
     managementItems: [
       "모집·선발 → 교육 → 활동 관리 → 성과·품질 검증 체계",
@@ -257,6 +275,24 @@ const profileData = {
       "Cumulative: 57,922+ participants, 2,224+ classes, 50+ institutions, 4.7/5.0 satisfaction, 72% repeat rate.",
       "IP portfolio: 2 registered patents, 3 applications, 1 utility model in educational technology and robotics.",
     ],
+    acadTitle: "Education",
+    acadItems: [
+      { period: "2014. 3 – 2017. 2", school: "Busan Science High School", major: "Science Track", status: "Graduated" },
+      { period: "2017. 3 – 2024. 2", school: "Hanyang University ERICA", major: "Robotics Engineering", status: "Graduated" },
+    ],
+    careerTitle: "Career History",
+    careerItems: [
+      { period: "2017. 10 – 2017. 12", org: "Korea Institute of Industrial Technology", role: "Research Assistant", desc: "Hydrogen battery testing, student researcher" },
+      { period: "2021. 8 – 2021. 12", org: "Ansan Youth Foundation", role: "Lead Instructor", desc: "Maker & career-experience programs across 6 regions in Ansan & Gyeonggi-do" },
+      { period: "2021. 8 – Present", org: "DORO Inc.", role: "CEO", desc: "Management, curriculum development & planning" },
+    ],
+    extTitle: "External Activities & Awards",
+    extItems: [
+      { period: "2023", items: ["KOFAC Digital Sesac PM (Budget: KRW 1.6B)", "Education Donation Career Experience Certified Institution (Hanyang × DORO)", "Hanyang × Ansan 2023 Autonomous Mobile Robot Competition", "2023-2024 National Science Museum AI Camp Operations"] },
+      { period: "2022", items: ["Korean Society for Engineering Education 'Gold Collar Engineer Award'", "Ansan City Youth Merit Award", "Korea Startup Academy 12th Cohort (Graduate)"] },
+      { period: "2021", items: ["Youth making & career education instructor in Ansan & Gyeonggi-do", "AI Robot lectures at 11+ schools in Gyeonggi-do", "Hanyang ERICA extracurricular: Arduino Mood Light — planned, developed & taught", "Student Startup 300 — Final Select", "Haedong Startup Competition — Excellence Award", "OSIC Startup Competition — Grand Prize"] },
+      { period: "2020 – 2021", items: ["Maritime Rescue Robot 'Haehyeop' development", "Hanyang Engineering Capstone Design — Grand Prize", "Sungkyunkwan Capstone Design — Silver Prize", "National Capstone Design Competition — Special Prize"] },
+    ],
     managementTitle: "Institutional Review Notes",
     managementItems: [
       "Recruitment → training → activity management → quality verification system",
@@ -314,6 +350,7 @@ const copyFields = [
   "mediaTitle", "mediaNote",
   "statsTitle", "statsNote",
   "impactTitle", "partnershipTitle", "educationTitle",
+  "acadTitle", "careerTitle", "extTitle",
   "managementTitle", "cesTitle",
   "kitTitle", "kitCaption", "trainingTitle", "trainingCaption",
   "galleryTitle", "galleryNote", "footerNote",
@@ -493,6 +530,91 @@ function renderGallery(lang) {
   });
 }
 
+function renderAcad(lang) {
+  const container = document.getElementById("acadTable");
+  if (!container) return;
+  container.innerHTML = "";
+  profileData[lang].acadItems.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "timeline-row";
+
+    const period = document.createElement("span");
+    period.className = "timeline-period";
+    period.textContent = item.period;
+
+    const body = document.createElement("div");
+    body.className = "timeline-body";
+
+    const title = document.createElement("strong");
+    title.textContent = item.school;
+
+    const detail = document.createElement("span");
+    detail.className = "timeline-detail";
+    detail.textContent = `${item.major} · ${item.status}`;
+
+    body.append(title, detail);
+    row.append(period, body);
+    container.appendChild(row);
+  });
+}
+
+function renderCareer(lang) {
+  const container = document.getElementById("careerTable");
+  if (!container) return;
+  container.innerHTML = "";
+  profileData[lang].careerItems.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "timeline-row";
+
+    const period = document.createElement("span");
+    period.className = "timeline-period";
+    period.textContent = item.period;
+
+    const body = document.createElement("div");
+    body.className = "timeline-body";
+
+    const title = document.createElement("strong");
+    title.textContent = `${item.org}`;
+
+    const role = document.createElement("span");
+    role.className = "timeline-role";
+    role.textContent = item.role;
+
+    const desc = document.createElement("span");
+    desc.className = "timeline-detail";
+    desc.textContent = item.desc;
+
+    body.append(title, role, desc);
+    row.append(period, body);
+    container.appendChild(row);
+  });
+}
+
+function renderExt(lang) {
+  const container = document.getElementById("extList");
+  if (!container) return;
+  container.innerHTML = "";
+  profileData[lang].extItems.forEach((group) => {
+    const section = document.createElement("div");
+    section.className = "ext-group";
+
+    const year = document.createElement("span");
+    year.className = "ext-year";
+    year.textContent = group.period;
+
+    const list = document.createElement("ul");
+    list.className = "ext-items";
+    group.items.forEach((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      list.appendChild(li);
+    });
+
+    section.append(year, list);
+    container.appendChild(section);
+  });
+}
+
 function renderPage(lang) {
   setTextContent(lang);
   renderTags(lang);
@@ -501,6 +623,9 @@ function renderPage(lang) {
   renderStats(lang);
   renderIP(lang);
   renderCESMetrics(lang);
+  renderAcad(lang);
+  renderCareer(lang);
+  renderExt(lang);
   renderList("impactList", profileData[lang].impacts);
   renderList("partnershipList", profileData[lang].partnership);
   renderList("educationList", profileData[lang].education);
